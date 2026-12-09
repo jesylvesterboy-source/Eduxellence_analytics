@@ -3,14 +3,32 @@
 import React, { useEffect, useState } from 'react';
 import { routing } from '@/i18n/routing';
 
+const wrapStyle: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+  padding: '5px 10px',
+  background: '#ffffff',
+  border: '2px solid var(--gold, #c8960c)',
+  borderRadius: '8px',
+  boxShadow: '0 1px 4px rgba(0,0,0,.35)',
+};
+
 const selectStyle: React.CSSProperties = {
-  padding: '4px 8px',
-  fontSize: '0.8rem',
-  borderRadius: '6px',
-  border: '1px solid rgba(255,255,255,.2)',
-  background: 'rgba(255,255,255,.1)',
-  color: '#fff',
+  background: 'transparent',
+  color: '#111111',
+  border: 'none',
+  outline: 'none',
+  fontSize: '0.85rem',
+  fontWeight: 700,
   cursor: 'pointer',
+  fontFamily: 'inherit',
+};
+
+const LABELS: Record<string, string> = {
+  en: 'English',
+  fr: 'Fran\u00e7ais',
+  es: 'Espa\u00f1ol',
 };
 
 export default function LocaleSwitcher() {
@@ -25,24 +43,29 @@ export default function LocaleSwitcher() {
 
   function handleChange(nextLocale: string) {
     setCurrentLocale(nextLocale);
-    const { pathname, search } = window.location;
+    const { pathname, search, hash } = window.location;
     const stripped = pathname.replace(/^\/(en|fr|es)(?=\/|$)/, '') || '/';
     const targetPath = stripped === '/' ? `/${nextLocale}` : `/${nextLocale}${stripped}`;
-    window.location.assign(`${targetPath}${search}`);
+    window.location.assign(`${targetPath}${search}${hash}`);
   }
 
   return (
-    <select
-      aria-label="Language switcher"
-      value={currentLocale}
-      onChange={(e) => handleChange(e.target.value)}
-      style={selectStyle}
-    >
-      {routing.locales.map((loc) => (
-        <option key={loc} value={loc} style={{ color: '#000' }}>
-          {loc === 'en' ? 'English' : loc === 'fr' ? 'Français' : 'Español'}
-        </option>
-      ))}
-    </select>
+    <label style={wrapStyle}>
+      <span aria-hidden="true" style={{ fontSize: '1rem', lineHeight: 1 }}>
+        {'\uD83C\uDF10'}
+      </span>
+      <select
+        aria-label="Language switcher"
+        value={currentLocale}
+        onChange={(e) => handleChange(e.target.value)}
+        style={selectStyle}
+      >
+        {routing.locales.map((loc) => (
+          <option key={loc} value={loc} style={{ color: '#111', background: '#fff' }}>
+            {LABELS[loc] ?? loc}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
