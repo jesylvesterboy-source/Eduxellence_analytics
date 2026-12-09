@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import LocaleSwitcher from "../components/LocaleSwitcher";
 import { createClient } from "@/lib/supabase/client";
 
 const SOLUTION_KEYS = [
@@ -38,7 +39,7 @@ function TrustAndTestimonials() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "2rem", maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
             <div>
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "2.2rem", fontWeight: 700, color: "var(--gold)" }}>
-                {metrics.avg_rating ?? "—"}★
+                {metrics.avg_rating ?? "â€”"}â˜…
               </div>
               <div style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.6)" }}>{tm("avg_rating")}</div>
             </div>
@@ -67,7 +68,7 @@ function TrustAndTestimonials() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem", maxWidth: "1100px", margin: "0 auto" }}>
             {testimonials.map((tt, i) => (
               <div key={i} style={{ background: "var(--card-bg)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1.5rem" }}>
-                {tt.rating && <div style={{ color: "var(--gold)", fontSize: "1.1rem", marginBottom: "0.6rem" }}>{"★".repeat(tt.rating)}{"☆".repeat(5 - tt.rating)}</div>}
+                {tt.rating && <div style={{ color: "var(--gold)", fontSize: "1.1rem", marginBottom: "0.6rem" }}>{"â˜…".repeat(tt.rating)}{"â˜†".repeat(5 - tt.rating)}</div>}
                 <p style={{ fontSize: "0.9rem", color: "var(--ink-soft)", marginBottom: "0.75rem" }}>&ldquo;{tt.quote}&rdquo;</p>
                 <p style={{ fontSize: "0.8rem", fontWeight: 600 }}>{tt.client_name}</p>
                 {tt.project_title && <p style={{ fontSize: "0.75rem", color: "var(--muted)" }}>{tt.project_title}</p>}
@@ -83,10 +84,10 @@ function TrustAndTestimonials() {
 function WhyChooseEduxellence() {
   const t = useTranslations("Why");
   const points = [
-    { icon: "🎯", key: "managed" },
-    { icon: "✅", key: "vetted" },
-    { icon: "🔒", key: "secure" },
-    { icon: "📈", key: "quality" },
+    { icon: "ðŸŽ¯", key: "managed" },
+    { icon: "âœ…", key: "vetted" },
+    { icon: "ðŸ”’", key: "secure" },
+    { icon: "ðŸ“ˆ", key: "quality" },
   ] as const;
   return (
     <section style={{ background: "var(--cream)", padding: "70px 5%" }}>
@@ -160,6 +161,7 @@ export default function Home() {
           <li><a href="https://stats.eduxellence.org" target="_blank" rel="noopener noreferrer">{tNav("stats")}</a></li>
           <li><a href="https://results.eduxellence.org" target="_blank" rel="noopener noreferrer" style={{ color: "var(--gold)", fontWeight: 600 }}>{tNav("results")}</a></li>
         </ul>
+        <LocaleSwitcher />
         <a href="https://wa.me/2348135980311?text=Hello%2C%20I%27d%20like%20to%20book%20a%20free%20consultation" target="_blank" rel="noopener noreferrer" className="nav-cta">{tNav("cta")}</a>
         <div className={"hamburger" + (menuOpen ? " open" : "")} onClick={() => setMenuOpen((p) => !p)}>
           <span></span>

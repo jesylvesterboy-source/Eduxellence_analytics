@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import LocaleSwitcher from "./components/LocaleSwitcher";
 import { createClient } from "@/lib/supabase/client";
 
 type Package = {
@@ -163,8 +164,8 @@ function CategoryTestimonials({ category }: { category: string }) {
     <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
       {items.map((t, i) => (
         <div key={i} style={{ fontSize: "0.8rem" }}>
-          <span style={{ color: "var(--gold)" }}>{"★".repeat(t.rating || 5)}</span>{" "}
-          <em>&ldquo;{t.quote}&rdquo;</em> — <strong>{t.client_name}</strong>
+          <span style={{ color: "var(--gold)" }}>{"â˜…".repeat(t.rating || 5)}</span>{" "}
+          <em>&ldquo;{t.quote}&rdquo;</em> â€” <strong>{t.client_name}</strong>
         </div>
       ))}
     </div>
@@ -208,6 +209,7 @@ export default function SolutionsPage() {
           <li><Link href="/login">Log In</Link></li>
           <li><Link href="/signup" style={{ color: "var(--gold)", fontWeight: 600 }}>Sign Up</Link></li>
         </ul>
+        <LocaleSwitcher />
         <a href="https://wa.me/2348135980311?text=Hello%2C%20I%27d%20like%20to%20book%20a%20free%20consultation" target="_blank" rel="noopener noreferrer" className="nav-cta">
           Free Consultation
         </a>
