@@ -1,21 +1,30 @@
-﻿import { Link } from "@/i18n/navigation";
+﻿import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy | Eduxellence Solutions Bright Horizon Limited",
   description:
     "Privacy Policy for Eduxellence Solutions Bright Horizon Limited (RC 9452667) under the Nigeria Data Protection Act (NDPA).",
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 text-slate-800">
       <div className="mb-8 border-b border-slate-200 pb-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
-          Legal · Eduxellence Solutions Bright Horizon Limited (RC 9452667)
+          Legal &middot; Eduxellence Solutions Bright Horizon Limited (RC 9452667)
         </p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950">Privacy Policy</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Effective 1 July 2025 · Last Updated December 2026
+          Effective 1 July 2025 &middot; Last Updated December 2026
         </p>
       </div>
 

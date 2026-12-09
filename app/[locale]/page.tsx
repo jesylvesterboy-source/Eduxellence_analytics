@@ -14,23 +14,40 @@ const SOLUTION_KEYS = [
 function TrustAndTestimonials() {
   const t = useTranslations("Testimonials");
   const tm = useTranslations("Metrics");
-  const supabase = createClient();
   const [metrics, setMetrics] = useState<{ avg_rating: number | null; completed_projects: number; expert_count: number } | null>(null);
   const [testimonials, setTestimonials] = useState<{ client_name: string; project_title: string | null; quote: string; rating: number | null }[]>([]);
 
   useEffect(() => {
-    supabase.rpc("fn_platform_trust_metrics").then(({ data }) => {
-      if (data && data[0]) setMetrics(data[0]);
-    });
-    supabase
-      .from("public_testimonials")
-      .select("client_name, project_title, quote, rating")
-      .eq("approved", true)
-      .eq("show_on_homepage", true)
-      .order("created_at", { ascending: false })
-      .limit(6)
-      .then(({ data }) => setTestimonials(data || []));
-  }, [supabase]);
+    let cancelled = false;
+
+    async function load() {
+      try {
+        // Created inside the effect so it never runs during server rendering.
+        const supabase = createClient();
+
+        const { data: metricsData } = await supabase.rpc("fn_platform_trust_metrics");
+        if (!cancelled && metricsData && metricsData[0]) {
+          setMetrics(metricsData[0]);
+        }
+
+        const { data: testimonialData } = await supabase
+          .from("public_testimonials")
+          .select("client_name, project_title, quote, rating")
+          .eq("approved", true)
+          .eq("show_on_homepage", true)
+          .order("created_at", { ascending: false })
+          .limit(6);
+        if (!cancelled) setTestimonials(testimonialData || []);
+      } catch (err) {
+        console.error("Failed to load trust metrics / testimonials:", err);
+      }
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <>
@@ -39,7 +56,7 @@ function TrustAndTestimonials() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "2rem", maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
             <div>
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "2.2rem", fontWeight: 700, color: "var(--gold)" }}>
-                {metrics.avg_rating ?? "â€”"}â˜…
+                {metrics.avg_rating ?? "\u2014"}{"\u2605"}
               </div>
               <div style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.6)" }}>{tm("avg_rating")}</div>
             </div>
@@ -66,14 +83,22 @@ function TrustAndTestimonials() {
             <h2 className="section-title">{t("title")}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem", maxWidth: "1100px", margin: "0 auto" }}>
-            {testimonials.map((tt, i) => (
-              <div key={i} style={{ background: "var(--card-bg)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1.5rem" }}>
-                {tt.rating && <div style={{ color: "var(--gold)", fontSize: "1.1rem", marginBottom: "0.6rem" }}>{"â˜…".repeat(tt.rating)}{"â˜†".repeat(5 - tt.rating)}</div>}
-                <p style={{ fontSize: "0.9rem", color: "var(--ink-soft)", marginBottom: "0.75rem" }}>&ldquo;{tt.quote}&rdquo;</p>
-                <p style={{ fontSize: "0.8rem", fontWeight: 600 }}>{tt.client_name}</p>
-                {tt.project_title && <p style={{ fontSize: "0.75rem", color: "var(--muted)" }}>{tt.project_title}</p>}
-              </div>
-            ))}
+            {testimonials.map((tt, i) => {
+              const stars = tt.rating ? Math.min(5, Math.max(0, Math.round(tt.rating))) : 0;
+              return (
+                <div key={i} style={{ background: "var(--card-bg)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1.5rem" }}>
+                  {stars > 0 && (
+                    <div style={{ color: "var(--gold)", fontSize: "1.1rem", marginBottom: "0.6rem" }}>
+                      {"\u2605".repeat(stars)}
+                      {"\u2606".repeat(5 - stars)}
+                    </div>
+                  )}
+                  <p style={{ fontSize: "0.9rem", color: "var(--ink-soft)", marginBottom: "0.75rem" }}>&ldquo;{tt.quote}&rdquo;</p>
+                  <p style={{ fontSize: "0.8rem", fontWeight: 600 }}>{tt.client_name}</p>
+                  {tt.project_title && <p style={{ fontSize: "0.75rem", color: "var(--muted)" }}>{tt.project_title}</p>}
+                </div>
+              );
+            })}
           </div>
         </section>
       )}
@@ -84,10 +109,10 @@ function TrustAndTestimonials() {
 function WhyChooseEduxellence() {
   const t = useTranslations("Why");
   const points = [
-    { icon: "ðŸŽ¯", key: "managed" },
-    { icon: "âœ…", key: "vetted" },
-    { icon: "ðŸ”’", key: "secure" },
-    { icon: "ðŸ“ˆ", key: "quality" },
+    { icon: "\uD83C\uDFAF", key: "managed" },
+    { icon: "\u2705", key: "vetted" },
+    { icon: "\uD83D\uDD12", key: "secure" },
+    { icon: "\uD83D\uDCC8", key: "quality" },
   ] as const;
   return (
     <section style={{ background: "var(--cream)", padding: "70px 5%" }}>

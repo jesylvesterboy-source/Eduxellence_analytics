@@ -4,37 +4,32 @@ import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createIntlMiddleware(routing);
+const localeRe = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
 
 export async function proxy(request: NextRequest) {
-  // 1. Run the next-intl middleware first — it handles locale detection,
-  //    the `/` → `/en` redirect, and sets the locale cookie.
-  //    If it returns a redirect (e.g. for `/`), we return it immediately.
-  const intlResponse = intlMiddleware(request);
+  const { pathname } = request.nextUrl;
 
-  // If next-intl wants to redirect (e.g. `/` → `/en`), honour that.
+  const intlResponse = intlMiddleware(request);
   if (intlResponse.status >= 300 && intlResponse.status < 400) {
     return intlResponse;
   }
 
-  // 2. Run the Supabase auth logic, but on the response next-intl produced
-  //    (so the locale cookie is preserved).
-  let supabaseResponse = NextResponse.next({ request });
+  const stripped = pathname.replace(localeRe, "") || "/";
+  const isDashboard =
+    stripped === "/dashboard" || stripped.startsWith("/dashboard/");
+
+  // Public pages (/terms, /privacy, /refund, ...) never touch Supabase.
+  if (!isDashboard) return intlResponse;
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
+        getAll: () => request.cookies.getAll(),
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
-          );
-          supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
+            intlResponse.cookies.set(name, value, options)
           );
         },
       },
@@ -45,34 +40,16 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Protect /dashboard routes — must be logged in.
-  // Note: with next-intl, the path is `/<locale>/dashboard`, so we check
-  // for the dashboard segment anywhere in the path, not just at the start.
-  const pathname = request.nextUrl.pathname;
-  const isDashboard = /^\/[a-z]{2}\/dashboard/.test(pathname) || pathname.startsWith("/dashboard");
-
-  if (!user && isDashboard) {
+  if (!user) {
+    const locale = localeRe.exec(pathname)?.[1] ?? routing.defaultLocale;
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = `/${locale}/login`;
     return NextResponse.redirect(url);
   }
-
-  // Merge cookies from the Supabase response into the intl response so
-  // both the locale cookie and the auth cookies survive.
-  intlResponse.headers.forEach((value, key) => {
-    if (key.toLowerCase() === "set-cookie") {
-      // next-intl already set its cookie — leave it
-    }
-  });
-  supabaseResponse.cookies.getAll().forEach((cookie) => {
-    intlResponse.cookies.set(cookie);
-  });
 
   return intlResponse;
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
-  ],
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };
