@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+﻿import { Link } from "@/i18n/navigation";
 
 export const metadata = {
   title: "Terms of Service | Eduxellence Solutions Bright Horizon Limited",
@@ -25,8 +25,8 @@ export default function TermsPage() {
           <p className="mt-1">
             These Terms govern your access to and use of <strong>experts.eduxellence.org</strong> and
             related services operated by <strong>Eduxellence Solutions Bright Horizon Limited</strong>{" "}
-            (RC 9452667), with operations at Beside Jamil Hotel, Azare, Bauchi State / Mararaba,
-            Nasarawa State, Nigeria.
+            (RC 9452667), located at Beside Jamil Hotel, Azare, Bauchi State / Mararaba, Nasarawa
+            State, Nigeria.
           </p>
         </div>
 

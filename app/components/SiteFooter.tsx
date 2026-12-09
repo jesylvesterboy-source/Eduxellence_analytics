@@ -1,7 +1,8 @@
 ﻿"use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import LocaleSwitcher from "./LocaleSwitcher";
 
 const PHONE_DISPLAY = "+234 813 598 0311";
 const PHONE_TEL = "+2348135980311";
@@ -14,7 +15,7 @@ export default function SiteFooter() {
   const pathname = usePathname();
 
   // Keep authenticated dashboards uncluttered
-  if (pathname?.startsWith("/dashboard")) return null;
+  if (pathname?.includes("/dashboard")) return null;
 
   return (
     <footer>
@@ -34,8 +35,12 @@ export default function SiteFooter() {
         <Link href="/terms">Terms of Service</Link>
         <Link href="/privacy">Privacy Policy</Link>
         <Link href="/refund">Refund Policy</Link>
-        <Link href="/sitemap">Sitemap</Link>
+        <a href="/sitemap">Sitemap</a>
       </nav>
+
+      <div style={{ marginTop: "0.75rem" }}>
+        <LocaleSwitcher />
+      </div>
 
       <div className="footer-credit">
         <p className="footer-credit-name">
