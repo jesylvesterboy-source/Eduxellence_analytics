@@ -1,0 +1,97 @@
+{
+  "Nav": {
+    "solutions": "Solutions Eduxellence",
+    "tools": "Outils",
+    "contact": "Contact",
+    "login": "Se Connecter",
+    "signup": "S'inscrire",
+    "clean": "Nettoyage",
+    "stats": "Stats",
+    "results": "Résultats",
+    "cta": "Consultation Gratuite"
+  },
+  "Hero": {
+    "badge": "Réseau d'Experts Multidisciplinaire",
+    "title_1": "Des Solutions Complètes pour",
+    "title_2": "Chaque Défi",
+    "sub": "Eduxellence Solutions Bright Horizon vous connecte à des experts vérifiés en recherche, technologie, affaires, agriculture, santé, ingénierie, IA et innovation numérique.",
+    "cta_primary": "Trouver la Bonne Solution",
+    "cta_secondary": "Commencer"
+  },
+  "Metrics": {
+    "avg_rating": "Note Moyenne des Clients",
+    "projects": "Projets Réalisés",
+    "experts": "Experts Vérifiés"
+  },
+  "Testimonials": {
+    "label": "Retours Clients",
+    "title": "Ce Que Disent les Clients"
+  },
+  "Why": {
+    "label": "Pourquoi Eduxellence",
+    "title": "Pourquoi Choisir Eduxellence",
+    "points": {
+      "managed": { "title": "Géré, Pas Freelance", "text": "Nous assignons le bon expert en interne et gérons la qualité — vous ne courez jamais après des freelancers individuels." },
+      "vetted": { "title": "Experts Vérifiés Uniquement", "text": "Chaque expert passe une revue de CV, d'identité et de portfolio avant de rejoindre le réseau." },
+      "secure": { "title": "Paiements Sécurisés de Type Escrow", "text": "Les fonds sont retenus jusqu'à ce que vous approuviez le travail terminé." },
+      "quality": { "title": "Assurance Qualité Constante", "text": "Chaque livrable est examiné par l'Admin avant de vous parvenir." }
+    }
+  },
+  "CTA": {
+    "title": "Prêt à Commencer ?",
+    "sub": "Dites-nous ce dont vous avez besoin — nous vous associerons au bon expert et gérerons l'ensemble du projet pour vous.",
+    "button": "Commencer Aujourd'hui"
+  },
+  "Solutions": {
+    "label": "Ce Que Nous Offrons",
+    "title": "Solutions Eduxellence",
+    "sub": "Des solutions professionnelles complètes livrées par des experts vérifiés, pas des tâches isolées.",
+    "view_all": "Voir Toutes les Solutions et Tarifs",
+    "starting_from": "À partir de",
+    "per_month": "/mois",
+    "per_hour": "/heure",
+    "items": {
+      "research": { "title": "Services de Recherche et Académiques", "description": "Du soutien de premier cycle à la consultation de recherche professionnelle.", "startingPrice": "À partir de 50 $" },
+      "data": { "title": "Données, IA et Analytique", "description": "Analyse de données professionnelle, intelligence d'affaires et solutions IA.", "startingPrice": "À partir de 50 $" },
+      "software": { "title": "Logiciels et Solutions Numériques", "description": "Développement moderne de logiciels, web et applications mobiles.", "startingPrice": "À partir de 250 $" },
+      "mobile": { "title": "Développement d'Applications Mobiles", "description": "Solutions mobiles Android, iOS et multiplateformes.", "startingPrice": "À partir de 800 $" },
+      "website": { "title": "Services Web", "description": "Sites web professionnels, portails et plateformes e-commerce.", "startingPrice": "À partir de 100 $/mois" },
+      "business": { "title": "Affaires et Conseil", "description": "Aider les entreprises à croître grâce à la stratégie et l'innovation.", "startingPrice": "À partir de 200 $" },
+      "agriculture": { "title": "Agriculture et Systèmes Alimentaires", "description": "Agro-industrie, agriculture intelligente face au climat et conseil en chaîne de valeur.", "startingPrice": "À partir de 150 $" },
+      "gis": { "title": "SIG et Ingénierie", "description": "Analyse spatiale, cartographie et solutions d'ingénierie.", "startingPrice": "À partir de 150 $" },
+      "health": { "title": "Santé et Recherche Médicale", "description": "Recherche, analytique et conseil en santé publique.", "startingPrice": "À partir de 100 $" },
+      "creative": { "title": "Médias Créatifs et Numériques", "description": "Image de marque, design et production multimédia.", "startingPrice": "À partir de 100 $" },
+      "professional": { "title": "Services de Soutien Professionnel", "description": "Soutien aux entreprises pour les professionnels et les organisations.", "startingPrice": "À partir de 15 $/heure" }
+    }
+  },
+  "Tools": {
+    "label": "Outils",
+    "title": "Logiciels et Plateformes",
+    "sub": "Nous travaillons avec des outils standards de l'industrie pour fournir des résultats précis et fiables."
+  },
+  "Contact": {
+    "label": "Entrer en Contact",
+    "title": "Contact et Support",
+    "sub": "Besoin d'aide ou avez une question ? Contactez notre équipe de support pour assistance, demandes ou commentaires.",
+    "phone": "Support Téléphonique",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "live_platform": "Plateforme en Direct",
+    "location": "Abuja, Nigeria - Disponible mondialement (à distance)",
+    "form_title": "Demander une Solution",
+    "form_sub": "Parlez-nous de vos besoins et nous vous répondrons sous 24 heures.",
+    "form_name": "Votre nom complet",
+    "form_email": "Votre adresse email",
+    "form_select": "Sélectionnez un domaine de solution",
+    "form_message": "Décrivez brièvement votre projet ou ce dont vous avez besoin...",
+    "form_submit": "Envoyer la Demande",
+    "alert_missing": "Veuillez entrer votre nom et sélectionner un domaine de solution.",
+    "wa_greeting": "Bonjour ! J'ai besoin de soutien.",
+    "wa_name": "Nom",
+    "wa_email": "Email",
+    "wa_service": "Solution Nécessaire",
+    "wa_message": "Message",
+    "wa_not_provided": "Non fourni",
+    "wa_no_message": "Aucun message supplémentaire."
+  }
+}

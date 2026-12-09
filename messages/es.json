@@ -1,0 +1,97 @@
+{
+  "Nav": {
+    "solutions": "Soluciones Eduxellence",
+    "tools": "Herramientas",
+    "contact": "Contacto",
+    "login": "Iniciar Sesión",
+    "signup": "Registrarse",
+    "clean": "Limpieza",
+    "stats": "Estadísticas",
+    "results": "Resultados",
+    "cta": "Consulta Gratuita"
+  },
+  "Hero": {
+    "badge": "Red de Expertos Multidisciplinaria",
+    "title_1": "Soluciones Integrales para",
+    "title_2": "Cada Desafío",
+    "sub": "Eduxellence Solutions Bright Horizon te conecta con expertos verificados en investigación, tecnología, negocios, agricultura, salud, ingeniería, IA e innovación digital.",
+    "cta_primary": "Encontrar la Solución Correcta",
+    "cta_secondary": "Comenzar"
+  },
+  "Metrics": {
+    "avg_rating": "Calificación Promedio de Clientes",
+    "projects": "Proyectos Completados",
+    "experts": "Expertos Verificados"
+  },
+  "Testimonials": {
+    "label": "Comentarios de Clientes",
+    "title": "Lo Que Dicen los Clientes"
+  },
+  "Why": {
+    "label": "Por Qué Eduxellence",
+    "title": "Por Qué Elegir Eduxellence",
+    "points": {
+      "managed": { "title": "Gestionado, No Freelance", "text": "Asignamos al experto adecuado internamente y gestionamos la calidad — nunca persigues freelancers individuales." },
+      "vetted": { "title": "Solo Expertos Verificados", "text": "Cada experto pasa una revisión de CV, identidad y portafolio antes de unirse a la red." },
+      "secure": { "title": "Pagos Seguros Tipo Escrow", "text": "Los fondos se retienen hasta que apruebas el trabajo completado." },
+      "quality": { "title": "Garantía de Calidad Constante", "text": "Cada entregable es revisado por el Admin antes de llegar a ti." }
+    }
+  },
+  "CTA": {
+    "title": "¿Listo para Comenzar?",
+    "sub": "Dinos lo que necesitas — te emparejaremos con el experto adecuado y gestionaremos todo el proyecto por ti.",
+    "button": "Comenzar Hoy"
+  },
+  "Solutions": {
+    "label": "Lo Que Ofrecemos",
+    "title": "Soluciones Eduxellence",
+    "sub": "Soluciones profesionales completas entregadas por expertos verificados, no tareas aisladas.",
+    "view_all": "Ver Todas las Soluciones y Precios",
+    "starting_from": "Desde",
+    "per_month": "/mes",
+    "per_hour": "/hora",
+    "items": {
+      "research": { "title": "Servicios de Investigación y Académicos", "description": "Desde apoyo de pregrado hasta consultoría de investigación profesional.", "startingPrice": "Desde $50" },
+      "data": { "title": "Datos, IA y Analítica", "description": "Análisis de datos profesional, inteligencia de negocios y soluciones de IA.", "startingPrice": "Desde $50" },
+      "software": { "title": "Software y Soluciones Digitales", "description": "Desarrollo moderno de software, web y aplicaciones móviles.", "startingPrice": "Desde $250" },
+      "mobile": { "title": "Desarrollo de Aplicaciones Móviles", "description": "Soluciones móviles Android, iOS y multiplataforma.", "startingPrice": "Desde $800" },
+      "website": { "title": "Servicios Web", "description": "Sitios web profesionales, portales y plataformas de comercio electrónico.", "startingPrice": "Desde $100/mes" },
+      "business": { "title": "Negocios y Consultoría", "description": "Ayudar a las empresas a crecer mediante estrategia e innovación.", "startingPrice": "Desde $200" },
+      "agriculture": { "title": "Agricultura y Sistemas Alimentarios", "description": "Agronegocios, agricultura climáticamente inteligente y consultoría de cadena de valor.", "startingPrice": "Desde $150" },
+      "gis": { "title": "SIG e Ingeniería", "description": "Análisis espacial, mapeo y soluciones de ingeniería.", "startingPrice": "Desde $150" },
+      "health": { "title": "Salud e Investigación Médica", "description": "Investigación, analítica y consultoría en salud pública.", "startingPrice": "Desde $100" },
+      "creative": { "title": "Medios Creativos y Digitales", "description": "Branding, diseño y producción multimedia.", "startingPrice": "Desde $100" },
+      "professional": { "title": "Servicios de Apoyo Profesional", "description": "Apoyo empresarial para profesionales y organizaciones.", "startingPrice": "Desde $15/hora" }
+    }
+  },
+  "Tools": {
+    "label": "Herramientas",
+    "title": "Software y Plataformas",
+    "sub": "Trabajamos con herramientas estándar de la industria para entregar resultados precisos y confiables."
+  },
+  "Contact": {
+    "label": "Ponte en Contacto",
+    "title": "Contacto y Soporte",
+    "sub": "¿Necesitas ayuda o tienes una pregunta? Contacta a nuestro equipo de soporte para asistencia, consultas o comentarios.",
+    "phone": "Soporte Telefónico",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "live_platform": "Plataforma en Vivo",
+    "location": "Abuja, Nigeria - Disponible globalmente (remoto)",
+    "form_title": "Solicitar una Solución",
+    "form_sub": "Cuéntanos sobre tus necesidades y te responderemos en 24 horas.",
+    "form_name": "Tu nombre completo",
+    "form_email": "Tu dirección de email",
+    "form_select": "Selecciona un área de solución",
+    "form_message": "Describe brevemente tu proyecto o en qué necesitas ayuda...",
+    "form_submit": "Enviar Consulta",
+    "alert_missing": "Por favor ingresa tu nombre y selecciona un área de solución.",
+    "wa_greeting": "¡Hola! Necesito soporte.",
+    "wa_name": "Nombre",
+    "wa_email": "Email",
+    "wa_service": "Solución Necesaria",
+    "wa_message": "Mensaje",
+    "wa_not_provided": "No proporcionado",
+    "wa_no_message": "Sin mensaje adicional."
+  }
+}

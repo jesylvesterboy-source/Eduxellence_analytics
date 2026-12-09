@@ -1,0 +1,97 @@
+{
+  "Nav": {
+    "solutions": "Eduxellence Solutions",
+    "tools": "Tools",
+    "contact": "Contact",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "clean": "Clean",
+    "stats": "Stats",
+    "results": "Results",
+    "cta": "Free Consultation"
+  },
+  "Hero": {
+    "badge": "Multidisciplinary Expert Network",
+    "title_1": "Comprehensive Solutions for",
+    "title_2": "Every Challenge",
+    "sub": "Eduxellence Solutions Bright Horizon connects you with vetted experts across research, technology, business, agriculture, healthcare, engineering, AI, and digital innovation.",
+    "cta_primary": "Find the Right Solution",
+    "cta_secondary": "Get Started"
+  },
+  "Metrics": {
+    "avg_rating": "Average Client Rating",
+    "projects": "Projects Completed",
+    "experts": "Vetted Experts"
+  },
+  "Testimonials": {
+    "label": "Client Feedback",
+    "title": "What Clients Say"
+  },
+  "Why": {
+    "label": "Why Eduxellence",
+    "title": "Why Choose Eduxellence",
+    "points": {
+      "managed": { "title": "Managed, Not Freelance", "text": "We assign the right expert internally and manage quality — you never chase individual freelancers." },
+      "vetted": { "title": "Vetted Experts Only", "text": "Every expert passes CV, ID, and portfolio review before joining the network." },
+      "secure": { "title": "Secure, Escrow-Style Payments", "text": "Funds are held until you approve the completed work." },
+      "quality": { "title": "Consistent Quality Assurance", "text": "Every deliverable is reviewed by Admin before it reaches you." }
+    }
+  },
+  "CTA": {
+    "title": "Ready to Get Started?",
+    "sub": "Tell us what you need — we'll match you with the right expert and manage the entire project for you.",
+    "button": "Get Started Today"
+  },
+  "Solutions": {
+    "label": "What We Offer",
+    "title": "Eduxellence Solutions",
+    "sub": "Comprehensive professional solutions delivered by vetted experts, not isolated tasks.",
+    "view_all": "View All Solutions & Pricing",
+    "starting_from": "Starting from",
+    "per_month": "/month",
+    "per_hour": "/hour",
+    "items": {
+      "research": { "title": "Research & Academic Services", "description": "From undergraduate support to professional research consulting.", "startingPrice": "Starting from $50" },
+      "data": { "title": "Data, AI & Analytics", "description": "Professional data analysis, business intelligence and AI solutions.", "startingPrice": "Starting from $50" },
+      "software": { "title": "Software & Digital Solutions", "description": "Modern software, web and mobile application development.", "startingPrice": "Starting from $250" },
+      "mobile": { "title": "Mobile App Development", "description": "Android, iOS and cross-platform mobile solutions.", "startingPrice": "Starting from $800" },
+      "website": { "title": "Website Services", "description": "Professional websites, portals and e-commerce platforms.", "startingPrice": "Starting from $100/month" },
+      "business": { "title": "Business & Consulting", "description": "Helping businesses grow through strategy and innovation.", "startingPrice": "Starting from $200" },
+      "agriculture": { "title": "Agriculture & Food Systems", "description": "Agribusiness, climate-smart agriculture and value chain consulting.", "startingPrice": "Starting from $150" },
+      "gis": { "title": "GIS & Engineering", "description": "Spatial analysis, mapping and engineering solutions.", "startingPrice": "Starting from $150" },
+      "health": { "title": "Health & Medical Research", "description": "Research, analytics and public health consulting.", "startingPrice": "Starting from $100" },
+      "creative": { "title": "Creative & Digital Media", "description": "Branding, design and multimedia production.", "startingPrice": "Starting from $100" },
+      "professional": { "title": "Professional Support Services", "description": "Business support for professionals and organizations.", "startingPrice": "Starting from $15/hour" }
+    }
+  },
+  "Tools": {
+    "label": "Tools",
+    "title": "Software & Platforms",
+    "sub": "We work with industry-standard tools to deliver accurate and reliable results."
+  },
+  "Contact": {
+    "label": "Get In Touch",
+    "title": "Contact & Support",
+    "sub": "Need help or have a question? Contact our support team for assistance, enquiries or feedback.",
+    "phone": "Phone Support",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "live_platform": "Live Platform",
+    "location": "Abuja, Nigeria - Available globally (remote)",
+    "form_title": "Request a Solution",
+    "form_sub": "Tell us about your needs and we'll get back to you within 24 hours.",
+    "form_name": "Your full name",
+    "form_email": "Your email address",
+    "form_select": "Select a solution area",
+    "form_message": "Briefly describe your project or what you need help with...",
+    "form_submit": "Send Enquiry",
+    "alert_missing": "Please enter your name and select a solution area.",
+    "wa_greeting": "Hello! I need support.",
+    "wa_name": "Name",
+    "wa_email": "Email",
+    "wa_service": "Solution Needed",
+    "wa_message": "Message",
+    "wa_not_provided": "Not provided",
+    "wa_no_message": "No additional message."
+  }
+}
