@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import LocaleSwitcher from "./components/LocaleSwitcher";
+import LocaleSwitcher from "../components/LocaleSwitcher";
 import { createClient } from "@/lib/supabase/client";
 
 type Package = {
@@ -602,3 +602,4 @@ export default function SolutionsPage() {
     </>
   );
 }
+
