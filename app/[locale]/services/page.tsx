@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import LocaleSwitcher from "../../components/LocaleSwitcher";
 import { createClient } from "@/lib/supabase/client";
 
 type Package = {
@@ -142,31 +143,48 @@ const CATEGORIES: Category[] = [
 ];
 
 function CategoryTestimonials({ category }: { category: string }) {
-  const supabase = createClient();
   const [items, setItems] = useState<{ client_name: string; quote: string; rating: number | null }[]>([]);
 
   useEffect(() => {
-    supabase
-      .from("public_testimonials")
-      .select("client_name, quote, rating")
-      .eq("approved", true)
-      .eq("show_on_solutions", true)
-      .eq("service_category", category)
-      .order("created_at", { ascending: false })
-      .limit(3)
-      .then(({ data }) => setItems(data || []));
-  }, [category, supabase]);
+    let cancelled = false;
+
+    async function load() {
+      try {
+        // Created inside the effect so it never runs during server rendering.
+        const supabase = createClient();
+        const { data } = await supabase
+          .from("public_testimonials")
+          .select("client_name, quote, rating")
+          .eq("approved", true)
+          .eq("show_on_solutions", true)
+          .eq("service_category", category)
+          .order("created_at", { ascending: false })
+          .limit(3);
+        if (!cancelled) setItems(data || []);
+      } catch (err) {
+        console.error("Failed to load testimonials:", err);
+      }
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [category]);
 
   if (items.length === 0) return null;
 
   return (
     <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-      {items.map((t, i) => (
-        <div key={i} style={{ fontSize: "0.8rem" }}>
-          <span style={{ color: "var(--gold)" }}>{"★".repeat(t.rating || 5)}</span>{" "}
-          <em>&ldquo;{t.quote}&rdquo;</em> — <strong>{t.client_name}</strong>
-        </div>
-      ))}
+      {items.map((t, i) => {
+        const stars = Math.min(5, Math.max(1, Math.round(t.rating || 5)));
+        return (
+          <div key={i} style={{ fontSize: "0.8rem" }}>
+            <span style={{ color: "var(--gold)" }}>{"\u2605".repeat(stars)}</span>{" "}
+            <em>&ldquo;{t.quote}&rdquo;</em> {"\u2014"} <strong>{t.client_name}</strong>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -201,13 +219,14 @@ export default function SolutionsPage() {
         <div className="nav-logo">
           Eduxellence <span>Solutions</span>
         </div>
-        <ul className="nav-links">
+        <ul className={"nav-links" + (menuOpen ? " open" : "")} onClick={() => setMenuOpen(false)}>
           <li><Link href="/">Home</Link></li>
           <li><Link href="/services" style={{ color: "var(--gold)" }}>Eduxellence Solutions</Link></li>
           <li><Link href="/#contact">Contact</Link></li>
           <li><Link href="/login">Log In</Link></li>
           <li><Link href="/signup" style={{ color: "var(--gold)", fontWeight: 600 }}>Sign Up</Link></li>
         </ul>
+        <LocaleSwitcher />
         <a href="https://wa.me/2348135980311?text=Hello%2C%20I%27d%20like%20to%20book%20a%20free%20consultation" target="_blank" rel="noopener noreferrer" className="nav-cta">
           Free Consultation
         </a>
@@ -311,17 +330,7 @@ export default function SolutionsPage() {
         </a>
       </section>
 
-      <footer>
-        <p style={{ marginBottom: "0.5rem", fontFamily: "'Playfair Display',serif", fontSize: "1rem", color: "rgba(255,255,255,0.7)" }}>
-          Eduxellence <strong>Solutions</strong>
-        </p>
-        <p>
-          Copyright 2025 Eduxellence Solutions. All rights reserved. - Abuja, Nigeria -{" "}
-          <a href="mailto:eduxellencesolutions@gmail.com">eduxellencesolutions@gmail.com</a>
-        </p>
-      </footer>
-
-      <style jsx>{`
+      <style>{`
         .sol-hero {
           background: linear-gradient(160deg, #0d0d0d 0%, #1a1508 60%, #2a1f08 100%);
           padding: 130px 5% 70px;

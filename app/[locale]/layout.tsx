@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
-import "./globals.css";
-import SiteFooter from "./components/SiteFooter";
+import "../globals.css";
+import SiteFooter from "../components/SiteFooter";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
 
-// ✅ Load Google Fonts via Next.js Font Optimization for better performance & zero layout shift
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
@@ -16,14 +19,14 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-// ✅ Comprehensive SEO & Social Sharing Metadata
 export const metadata: Metadata = {
   metadataBase: new URL("https://experts.eduxellence.org"),
   title: {
     default: "Eduxellence Experts | Freelance Data Analysts & Software Experts",
     template: "%s | Eduxellence Experts",
   },
-  description: "Connect with verified data analysts, agronomists, and software development experts on the Eduxellence platform.",
+  description:
+    "Connect with verified data analysts, agronomists, and software development experts on the Eduxellence platform.",
   authors: [{ name: "Eduxellence Solutions", url: "https://experts.eduxellence.org" }],
   creator: "Eduxellence Solutions",
   publisher: "Eduxellence Solutions",
@@ -46,7 +49,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://experts.eduxellence.org",
     title: "Eduxellence Experts",
-    description: "Connect with verified data analysts and software development experts.",
+    description:
+      "Connect with verified data analysts and software development experts.",
     siteName: "Eduxellence Experts",
     images: [
       {
@@ -60,7 +64,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Eduxellence Experts",
-    description: "Connect with verified data analysts and software development experts.",
+    description:
+      "Connect with verified data analysts and software development experts.",
     images: ["/Eduxellence.ico"],
   },
   icons: {
@@ -76,16 +81,33 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({
   children,
-}: Readonly<{
+  params,
+}: {
   children: React.ReactNode;
-}>) {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const messages = await getMessages();
+
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
+    <html lang={locale} className={`${playfair.variable} ${dmSans.variable}`}>
       <body>
-        {children}
-        <SiteFooter />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          {children}
+          <SiteFooter />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
