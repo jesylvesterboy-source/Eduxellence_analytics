@@ -6,11 +6,17 @@ import { routing } from "./i18n/routing";
 const intlMiddleware = createIntlMiddleware(routing);
 const localeRe = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
 
+// Pages that live outside app/[locale]: no language prefix is added to them.
+const UNLOCALIZED = ["/login", "/signup", "/admin/login", "/dashboard", "/sitemap"];
+const isUnlocalized = (p: string) =>
+  UNLOCALIZED.some((base) => p === base || p.startsWith(base + "/"));
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const unlocalized = isUnlocalized(pathname);
 
-  const intlResponse = intlMiddleware(request);
-  if (intlResponse.status >= 300 && intlResponse.status < 400) {
+  const intlResponse = unlocalized ? NextResponse.next() : intlMiddleware(request);
+  if (!unlocalized && intlResponse.status >= 300 && intlResponse.status < 400) {
     return intlResponse;
   }
 
@@ -41,9 +47,9 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    const locale = localeRe.exec(pathname)?.[1] ?? routing.defaultLocale;
     const url = request.nextUrl.clone();
-    url.pathname = `/${locale}/login`;
+    url.pathname = "/login";
+    url.search = "";
     return NextResponse.redirect(url);
   }
 
