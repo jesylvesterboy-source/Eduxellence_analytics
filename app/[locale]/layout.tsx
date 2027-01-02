@@ -1,3 +1,4 @@
+@'
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -114,3 +115,4 @@ export default async function RootLayout({
     </html>
   );
 }
+'@ | Set-Content -Path "app\[locale]\layout.tsx" -Encoding UTF8
