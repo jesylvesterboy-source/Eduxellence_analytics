@@ -75,6 +75,15 @@ export default function SignupPage() {
       return;
     }
 
+    (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.(
+      "event",
+      "sign_up",
+      {
+        method: "email",
+        role,
+      }
+    );
+
     setSuccess(true);
     setTimeout(() => router.push("/login"), 2000);
   }
