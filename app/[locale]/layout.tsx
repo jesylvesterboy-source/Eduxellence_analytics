@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "../globals.css";
 import SiteFooter from "../components/SiteFooter";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -108,6 +109,7 @@ export default async function RootLayout({
           {children}
           <SiteFooter />
         </NextIntlClientProvider>
+        <GoogleAnalytics gaId="G-LK5K617C8K" />
       </body>
     </html>
   );
